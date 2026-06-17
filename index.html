@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Directory</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">People Operations</p>
+          <h1>Employee Directory</h1>
+          <p class="hero__text">
+            Search, filter, and sort a responsive employee directory .
+          </p>
+          <div class="hero__stats" aria-label="Employee summary">
+            <article class="stat-card">
+              <span class="stat-card__label">Total Employees</span>
+              <strong id="totalEmployees">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-card__label">Visible Results</span>
+              <strong id="visibleEmployees">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-card__label">Departments</span>
+              <strong id="departmentCount">0</strong>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero__panel" aria-hidden="true">
+          <div class="hero__panel-glow"></div>
+          <div class="hero__panel-card">
+            <span class="panel-tag">Live Directory</span>
+            <h2>Designed for hiring teams and internal browsing.</h2>
+          
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="controls" aria-label="Directory controls">
+          <label class="control">
+            <span>Search by name</span>
+            <input id="searchInput" type="search" placeholder="Type an employee name" />
+          </label>
+
+          <label class="control">
+            <span>Filter by department</span>
+            <select id="departmentFilter"></select>
+          </label>
+
+          <label class="control">
+            <span>Sort</span>
+            <select id="sortSelect">
+              <option value="default">Default</option>
+              <option value="name-asc">Name (A-Z)</option>
+            </select>
+          </label>
+
+          <button id="resetButton" class="reset-button" type="button">Reset</button>
+        </section>
+
+        <section class="results-header" aria-live="polite">
+          <p id="resultsMeta">Showing 0 employees</p>
+        </section>
+
+        <section id="employeeGrid" class="employee-grid" aria-label="Employee cards"></section>
+
+        <section id="emptyState" class="empty-state" hidden>
+          <h2>No employees match your search.</h2>
+          <p>Try a different name, clear the department filter, or reset the sort option.</p>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal for employee details -->
+    <div id="employeeModal" class="modal" aria-hidden="true">
+      <div class="modal__overlay" data-action="close"></div>
+      <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button id="modalClose" class="modal__close" aria-label="Close details">×</button>
+        <div class="modal__content">
+          <div class="modal__avatar">
+            <img id="modalAvatar" src="" alt="" />
+          </div>
+          <div class="modal__info">
+            <h2 id="modalTitle"></h2>
+            <p id="modalDesignation" class="muted"></p>
+            <p id="modalDepartment" class="tag"></p>
+            <p id="modalBio"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
